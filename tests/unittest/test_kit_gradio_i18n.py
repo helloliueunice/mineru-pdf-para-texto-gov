@@ -29,13 +29,15 @@ def test_i18n_launch_and_component_contract(tmp_path: Path) -> None:
     dictionary = demo._mineru_kit_launch_kwargs["i18n"].translations_dict
     assert dictionary == translations()
     assert dictionary["zh-TW"] == dictionary["zh-CN"]
+    assert dictionary["pt-BR"] == dictionary["pt"]
     # 只注册项目命名空间，原生组件的日语等词典继续由 Gradio 管理。
-    assert set(dictionary) == {"en", "zh", "zh-CN", "zh-TW"}
+    assert set(dictionary) == {"en", "zh", "zh-CN", "zh-TW", "pt", "pt-BR", "pt-PT"}
     assert all(key.startswith("mineru.") for locale in dictionary.values() for key in locale)
     checkbox = next(block for block in demo.blocks.values() if block.__class__.__name__ == "Checkbox")
     assert checkbox.info.key == "mineru.force_ocr_info"
     assert dictionary["zh-CN"][checkbox.info.key] == "忽略 PDF 文本层并进行 OCR"
     assert dictionary["en"][checkbox.info.key] == "Ignore the PDF text layer and perform OCR"
+    assert dictionary["pt-BR"][checkbox.info.key] == "Ignorar a camada de texto do PDF e executar OCR"
     assert "__MINERU_I18N__" not in demo._mineru_kit_js
     assert "__MINERU_STATUS_TIMER__" not in demo._mineru_kit_js
 
@@ -48,6 +50,7 @@ def test_bilingual_errors_and_html_keep_untrusted_details_as_text() -> None:
         ("Failed: input file does not exist", "输入文件不存在"),
         ("Failed: unsupported file type '.exe'", "不支持的文件类型"),
         ("Failed: page_range_invalid: 单次最多解析 20 页，当前选择了 25 页。", "At most 20 pages"),
+        ("Failed: page_range_invalid: É possível analisar no máximo 20 páginas por conversão; 25 páginas foram selecionadas.", "no máximo 20 páginas"),
         ("Failed: <script>unknown detail</script>", "&lt;script&gt;unknown detail&lt;/script&gt;"),
     ]:
         rendered = localized_message(message)
@@ -143,7 +146,7 @@ def test_conversion_preserves_all_preview_components_until_success(
         assert all(update[2:6] == ({"__type__": "update"},) * 4 for update in updates[:-1])
         if outcome == "success":
             assert updates[-1][5]["visible"] is True
-            assert "结果已生成" in updates[-1][5]["value"]
+            assert "Os resultados estão prontos" in updates[-1][5]["value"]
             assert updates[-1][6] is not None
         else:
             assert updates[-1][2:6] == ({"__type__": "update"},) * 4

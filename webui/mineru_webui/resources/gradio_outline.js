@@ -3,8 +3,11 @@
     const article = document.querySelector("article.docvortex-document");
     const headings = [...article.querySelectorAll("[data-mineru-outline-label]")];
     if (!headings.length) return;
-    const language = navigator.languages?.[0] || navigator.language || "";
-    const locale = /^zh(?:-|$)/i.test(language) ? 1 : 0;
+    const stored = (() => {
+        try { return window.parent?.localStorage?.getItem("mineru-ui-lang") || localStorage.getItem("mineru-ui-lang") || ""; }
+        catch { return ""; }
+    })();
+    const locale = stored === "en" ? 0 : stored === "zh" ? 1 : 2;
     const wide = window.matchMedia("(min-width: 900px)");
     const controller = new AbortController();
     const { signal } = controller;

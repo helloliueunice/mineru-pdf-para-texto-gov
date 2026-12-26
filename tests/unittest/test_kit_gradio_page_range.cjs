@@ -7,6 +7,7 @@ Object.defineProperty(globalThis, "navigator", { value: { languages: ["zh-CN"] }
 global.window = { __mineruI18n: vm.runInThisContext(fs.readFileSync(
     path.join(__dirname, "../../webui/mineru_webui/resources/gradio_i18n.js"), "utf8"
 ))(JSON.parse(fs.readFileSync(0, "utf8"))) };
+global.window.__mineruI18n.setLocale("zh");
 const modelSource = fs.readFileSync(path.join(__dirname, "../../webui/mineru_webui/resources/gradio_page_range_model.js"), "utf8");
 const model = vm.runInThisContext(modelSource)();
 const reduce = vm.runInThisContext(fs.readFileSync(path.join(__dirname, "../../webui/mineru_webui/resources/gradio_page_range.js"), "utf8")

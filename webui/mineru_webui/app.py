@@ -267,7 +267,7 @@ def _render_upload(file_types: list[str]) -> str:
     """渲染动作图标空状态和紧凑文件条，双语标记只作用于文字叶节点。"""
     template = _resource_text("gradio_upload.html")
     template = template.replace("{{ACCEPT}}", html.escape(",".join(file_types), quote=True))
-    template = template.replace("{{UPLOAD_LABEL}}", html.escape(MESSAGES["upload_drop"][1], quote=True))
+    template = template.replace("{{UPLOAD_LABEL}}", html.escape(MESSAGES["upload_drop"][2], quote=True))
     for key in ("upload_choose", "upload_drag", "upload_paste", "upload_document", "upload_image", "upload_or"):
         template = template.replace("{{" + key.upper() + "}}", localized_text(key))
     return template
@@ -291,7 +291,7 @@ def _render_header() -> str:
     """渲染响应式按钮与统一资源菜单的 Header。"""
     template = _resource_text("gradio_header.html")
     values = {
-        "{{HEADER_DOCS_URL}}": MESSAGES["docs_url"][1],
+        "{{HEADER_DOCS_URL}}": MESSAGES["docs_url"][2],
         "{{HEADER_MODEL_HUGGINGFACE_LINK}}": "Hugging Face",
         "{{HEADER_MODEL_MODELSCOPE_LINK}}": "ModelScope",
         "{{HEADER_PAPER_MINERU_REPORT}}": "MinerU",

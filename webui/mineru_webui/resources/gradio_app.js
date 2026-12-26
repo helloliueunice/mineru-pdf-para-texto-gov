@@ -8,6 +8,7 @@
     window.__mineruGradioAppInstalled = APP_SCRIPT_VERSION;
 
     const i18n = window.__mineruI18n = __MINERU_I18N__;
+    i18n.bindLanguageControls?.();
     preview("setup", viewerEntry);
     window.__mineruUpload?.localize();
     window.__mineruTier?.localize();
@@ -21,6 +22,7 @@
     const refreshMineruCustomHtml = () => {
         statusTimer.sync();
         localizeMineruCustomText();
+        i18n.bindLanguageControls?.();
         window.__mineruPageRange?.localize();
     };
 
@@ -32,7 +34,7 @@
         let refreshPending = false;
         const observationOptions = {
             childList: true, subtree: true, characterData: true, attributes: true,
-            attributeFilter: ["title", "aria-label", "data-mineru-i18n-en", "data-mineru-i18n-zh"],
+            attributeFilter: ["title", "aria-label", "data-mineru-i18n-en", "data-mineru-i18n-zh", "data-mineru-i18n-pt"],
         };
         const uiObserver = new MutationObserver((mutations) => {
             // 本地计时、选页预览与排队动画无需重新扫描整页，避免递归本地化。

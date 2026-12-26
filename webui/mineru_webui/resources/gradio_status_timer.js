@@ -99,6 +99,7 @@
             element.setAttribute("data-mineru-i18n-key", key);
             element.setAttribute("data-mineru-i18n-en", i18n.text(key, {}, "en"));
             element.setAttribute("data-mineru-i18n-zh", i18n.text(key, {}, "zh"));
+            element.setAttribute("data-mineru-i18n-pt", i18n.text(key, {}, "pt"));
             element.textContent = i18n.text(key);
         };
         setText(panel.querySelector(".status-panel-title [data-mineru-i18n-key]"), "status_latest");

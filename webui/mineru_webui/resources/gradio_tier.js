@@ -24,7 +24,7 @@
     let locked = props.locked;
     const maximum = tiers.length - 1;
     // 词典可能晚于组件挂载；初始化完成后由应用入口统一补齐本地化。
-    const text = (key, values = {}) => window.__mineruI18n?.text(key, values) || (key === "tier" ? "解析等级" : "");
+    const text = (key, values = {}) => window.__mineruI18n?.text(key, values) || (key === "tier" ? "Nível de análise" : "");
     // 所有提交值都夹紧为当前服务实际开放的整数档位。
     const clamp = value => Math.max(0, Math.min(maximum, Math.round(value)));
     // 高频拖动只改变化的文字和属性，避免反复触发整页本地化观察器。

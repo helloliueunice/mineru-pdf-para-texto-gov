@@ -2,7 +2,12 @@
 (config) => {
     // 与 MessageEvent.origin 使用同一 URL 规范化规则，统一默认端口和域名大小写。
     const parentOrigin = new URL(config.parentOrigin).origin;
-    let pageLabel = config.pageLabels[navigator.language.startsWith("zh") ? 1 : 0];
+    const storedLang = (() => {
+        try { return window.parent?.localStorage?.getItem("mineru-ui-lang") || localStorage.getItem("mineru-ui-lang") || ""; }
+        catch { return ""; }
+    })();
+    const pageLabelIndex = storedLang === "en" ? 0 : storedLang === "zh" ? 1 : 2;
+    let pageLabel = config.pageLabels[pageLabelIndex] ?? config.pageLabels[2] ?? config.pageLabels[0];
     const nodes = new Map();
     const entries = [];
     const readingBlocks = [];

@@ -79,9 +79,9 @@ def test_epub_preview_viewer_uses_serialized_section_navigation_and_internal_lin
     viewer = entry.with_name("viewer.js").read_text(encoding="utf-8")
     assert 'id="section"' in document and 'id="sections"' in document
     assert 'id="page"' not in document and 'id="pages"' not in document
-    assert MESSAGES["epub_previous"] == ("Previous section", "上一节")
-    assert MESSAGES["epub_next"] == ("Next section", "下一节")
-    assert MESSAGES["epub_spine"] == ("Section", "章节")
+    assert MESSAGES["epub_previous"] == ("Previous section", "上一节", "Seção anterior")
+    assert MESSAGES["epub_next"] == ("Next section", "下一节", "Próxima seção")
+    assert MESSAGES["epub_spine"] == ("Section", "章节", "Seção")
     assert "#viewer .epub-container" in document and "min-height: 100%" in document
     assert "margin: 0 !important" in document
     assert 'manager: "continuous"' in viewer

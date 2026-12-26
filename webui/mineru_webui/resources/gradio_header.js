@@ -1,6 +1,7 @@
 // 初始化 Header 的响应式按钮布局与资源菜单交互。
 ({ element }) => {
     const header = element.querySelector(".mineru-demo-header");
+    window.__mineruI18n?.bindLanguageControls?.(header);
     const menus = [...header.querySelectorAll(".mineru-header-menu")];
     let activeMenu = null;
     let pinned = false;

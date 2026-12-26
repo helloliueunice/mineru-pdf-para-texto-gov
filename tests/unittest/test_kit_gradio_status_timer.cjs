@@ -53,13 +53,13 @@ const first = makeSpan();
 currentStatus = makeStatus("100.000000000", 0, first);
 timer.sync();
 assert.equal(intervalMs, 10);
-assert.equal(first.textContent, "Processing on server (0.00s)");
+assert.equal(first.textContent, "Processando no servidor (0.00s)");
 now = 40;
 tick();
-assert.equal(first.textContent, "Processing on server (0.04s)");
+assert.equal(first.textContent, "Processando no servidor (0.04s)");
 now = 50;
 tick();
-assert.equal(first.textContent, "Processing on server (0.05s)");
+assert.equal(first.textContent, "Processando no servidor (0.05s)");
 
 // 同一解析状态被 Gradio 重绘时，浏览器应沿用原起点。
 const remounted = makeSpan();
@@ -67,11 +67,11 @@ first.isConnected = false;
 currentStatus = makeStatus("100.000000000", 0.05, remounted);
 now = 60;
 tick();
-assert.equal(remounted.textContent, "Processing on server (0.06s)");
+assert.equal(remounted.textContent, "Processando no servidor (0.06s)");
 assert.equal(first.hasAttribute("data-mineru-local-timer"), false);
 assert.equal(stopped, 0);
 
-context.navigator.languages = ["zh-CN"];
+i18n.setLocale("zh");
 now = 125;
 tick();
 assert.equal(remounted.textContent, "服务端解析中（0.13 秒）");

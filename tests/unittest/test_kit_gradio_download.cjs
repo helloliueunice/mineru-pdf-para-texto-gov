@@ -16,6 +16,7 @@ Object.defineProperty(globalThis, "navigator", { value: { languages: ["zh-CN"] }
 global.window = { __mineruI18n: vm.runInThisContext(fs.readFileSync(
     path.join(__dirname, "../../webui/mineru_webui/resources/gradio_i18n.js"), "utf8"
 ))(JSON.parse(fs.readFileSync(0, "utf8"))) };
+global.window.__mineruI18n.setLocale("zh");
 const reduce = vm.runInThisContext(fs.readFileSync(path.join(__dirname, "../../webui/mineru_webui/resources/gradio_download.js"), "utf8"));
 const formats = [["markdown", "Markdown"], ["json", "JSON"], ["html", "HTML"], ["docx", "DOCX"], ["latex", "LaTeX"], ["epub", "EPUB"], ["pdf", "PDF"]];
 // 调用实际产品脚本，保持 DOM 替身只负责记录下载行为。

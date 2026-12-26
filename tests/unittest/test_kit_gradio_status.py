@@ -71,12 +71,14 @@ def test_fast_completion_uses_server_duration_without_running(queued: bool) -> N
     assert state.processing_elapsed is None
     assert 'data-mineru-i18n-en="Completed (0.25s)"' in state.render()
     assert 'data-mineru-i18n-zh="已完成（0.25 秒）"' in state.render()
+    assert 'data-mineru-i18n-pt="Concluído (0.25s)"' in state.render()
     assert "data-mineru-processing-start" not in state.render()
     assert state.render().count("status-step is-done") == 8
     idle = status_html()
     assert idle.count("status-step is-pending") == 8
     assert 'data-mineru-i18n-en="Waiting"' in idle
     assert 'data-mineru-i18n-zh="排队"' in idle
+    assert 'data-mineru-i18n-pt="Aguardando"' in idle
     assert "status-steps-panel" in idle
 
 

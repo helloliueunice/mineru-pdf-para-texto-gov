@@ -148,7 +148,7 @@ const checkHtmlNavigation = (
     };
     vm.runInNewContext(`${motionScript}
 (${htmlScript})(${JSON.stringify({
-        pageLabels: ["Source page", "来源页"], documentId: "one", parentOrigin: configuredOrigin, initialPageIdx: 2,
+        pageLabels: ["Source page", "来源页", "Página de origem"], documentId: "one", parentOrigin: configuredOrigin, initialPageIdx: 2,
         layoutRegions: [
             { ...entry.sources[0], child_path: [0], color: [0.2, 0.4, 0.9] },
             { ...entry.sources[1], color: [0.6, 0.05, 0.3] },
@@ -238,7 +238,7 @@ console.log("HTML source-page controls respect the outline toolbar and viewport"
             addEventListener: (name, callback) => { docEvents[name] = callback; }
         }
     };
-    vm.runInNewContext(`${motionScript}\n(${htmlScript})({ pageLabels: ["Page", "页"], documentId: "one",
+    vm.runInNewContext(`${motionScript}\n(${htmlScript})({ pageLabels: ["Page", "页", "Página"], documentId: "one",
         parentOrigin: "https://mineru.test", pdfPageSync: true });`, context);
     // 与浏览器一致，帧回调中新排入的任务推迟到下一帧。
     const tick = time => {

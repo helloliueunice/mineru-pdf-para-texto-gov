@@ -2,7 +2,7 @@
 
 from collections.abc import Collection
 
-_CH_LANG_ALIASES = {"en", "japan", "chinese_cht", "latin"}
+_CH_LANG_ALIASES = {"en", "japan", "chinese_cht", "latin", "pt", "pt-br", "portuguese", "por"}
 _ARABIC_LANG_ALIASES = {"ar", "fa", "ug", "ur", "ps", "ku", "sd", "bal"}
 _EAST_SLAVIC_LANG_ALIASES = {"ru", "be", "uk"}
 _CYRILLIC_LANG_ALIASES = {
@@ -62,7 +62,8 @@ def normalize_ocr_model_lang(
 ) -> str:
     """将 OCR 语言参数归一为模型配置 key，保留内部 seal 与语系短码能力。"""
     normalized_lang = lang or "ch"
-    if normalized_lang in _CH_LANG_ALIASES:
+    alias_key = normalized_lang.lower().replace("_", "-")
+    if normalized_lang in _CH_LANG_ALIASES or alias_key in _CH_LANG_ALIASES:
         normalized_lang = "ch"
     # elif device == "cpu" and normalized_lang == "seal":
     #     normalized_lang = "seal_lite"
